@@ -62,12 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   <form method="post" action="index.php">
 
-    <label>Name <input type="text" name="name"></label><br>
+    <label>Name <input type="text" name="name" value="<?php echo htmlspecialchars($name); ?>"></label><br>
     <?php if (isset($errors['name'])) { ?>
       <p style="color: red;"><?php echo htmlspecialchars($errors['name']); ?></p>
     <?php } ?>
 
-    <label>Email <input type="email" name="email"></label><br>
+    <label>Email <input type="email" name="email" value="<?php echo htmlspecialchars($email); ?>"></label><br>
     <?php if (isset($errors['email'])) { ?>
       <p style="color: red;"><?php echo htmlspecialchars($errors['email']); ?></p>
     <?php } ?>
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <?php if (isset($errors['message'])) { ?>
       <p style="color: red;"><?php echo htmlspecialchars($errors['message']); ?></p>
     <?php } ?>
-    
+
     <button type="submit">Send</button>
   </form>
 </body>
