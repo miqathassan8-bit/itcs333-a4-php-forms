@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       <p style="color: red;"><?php echo htmlspecialchars($errors['email']); ?></p>
     <?php } ?>
 
-    <label>Message <textarea name="message"></textarea></label><br>
+    <label>Message <textarea name="message"><?php echo htmlspecialchars($message); ?></textarea></label><br>
     <?php if (isset($errors['message'])) { ?>
       <p style="color: red;"><?php echo htmlspecialchars($errors['message']); ?></p>
     <?php } ?>
