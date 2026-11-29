@@ -23,3 +23,19 @@ function validate_length(string $v, int $min, int $max): bool
     // TODO: return true when mb_strlen($v) is within [$min, $max]
     return false;
 }
+
+function validate_required(string $v): bool
+{
+    return trim($v) !== '';
+}
+
+function validate_email(string $v): bool
+{
+    $pattern = '/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i';
+    return preg_match($pattern, $v) === 1;
+}
+
+function validate_length(string $v, int $min, int $max): bool
+{
+    return mb_strlen($v) >= $min && mb_strlen($v) <= $max;
+}
